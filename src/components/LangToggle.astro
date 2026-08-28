@@ -1,0 +1,129 @@
+<div class="lang-switch" id="lang-toggle" role="button" aria-label="Toggle Language" tabindex="0">
+  <div class="lang-pill" id="lang-pill"></div>
+  <button type="button" class="lang-option" data-lang="en">EN</button>
+  <button type="button" class="lang-option" data-lang="id">ID</button>
+</div>
+
+<style>
+  .lang-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--accent-bg);
+    border: 1px solid var(--accent-bg);
+    border-radius: 50px;
+    padding: 3px;
+    cursor: pointer;
+    user-select: none;
+    width: 84px;
+    height: 36px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Kapsul Highlight (Latar Bergerak) */
+  .lang-pill {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 38px;
+    height: 28px;
+    background-color: var(--accent-color);
+    border-radius: 50px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Posisi pill saat Bahasa ID aktif */
+  .lang-switch.is-id .lang-pill {
+    transform: translateX(38px);
+  }
+
+  /* Tombol Teks EN dan ID */
+  .lang-option {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--bg-color);
+    cursor: pointer;
+    text-align: center;
+    line-height: 28px;
+    transition: color 0.3s ease;
+  }
+
+  .lang-option.active {
+    color: var(--bg-color);
+  }
+</style>
+
+<script>
+  function initLangToggle() {
+    const langToggle = document.getElementById("lang-toggle");
+    const options = document.querySelectorAll<HTMLButtonElement>(".lang-option");
+
+    if (!langToggle) return;
+
+    const updateLangUI = (lang: string) => {
+      // Toggle class is-id pada container utama
+      if (lang === "id") {
+        langToggle.classList.add("is-id");
+      } else {
+        langToggle.classList.remove("is-id");
+      }
+
+      // Update class active pada button EN / ID
+      options.forEach((opt) => {
+        if (opt.dataset.lang === lang) {
+          opt.classList.add("active");
+        } else {
+          opt.classList.remove("active");
+        }
+      });
+    };
+
+    const setLanguage = (lang: string) => {
+      localStorage.setItem("preferred_lang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      
+      // Update tampilan visual toggle secara langsung
+      updateLangUI(lang);
+      
+      // Kirim sinyal ke Navbar/komponen lain
+      window.dispatchEvent(new CustomEvent("language-changed", { detail: { lang } }));
+    };
+
+    // Set bahasa awal saat halaman dimuat
+    const currentLang = localStorage.getItem("preferred_lang") || "en";
+    setLanguage(currentLang);
+
+    // Event listener klik pada tiap tombol (EN / ID)
+    options.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const selectedLang = btn.dataset.lang || "en";
+        setLanguage(selectedLang);
+      });
+    });
+
+    // Event listener klik pada area kapsul luar
+    langToggle.addEventListener("click", () => {
+      const activeLang = localStorage.getItem("preferred_lang") || "en";
+      const nextLang = activeLang === "en" ? "id" : "en";
+      setLanguage(nextLang);
+    });
+  }
+
+  // Jalankan script saat halaman siap
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLangToggle);
+  } else {
+    initLangToggle();
+  }
+</script>

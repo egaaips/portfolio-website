@@ -1,0 +1,116 @@
+<div id="container">
+    <section id="about" class="about-me">
+        <h1 class="about-title" data-i18n="about.title">About Me</h1>
+        
+        <div class="about-content">
+            <p class="about-text" data-i18n="about.p1">
+                Hello again! I am Ega Indah Permatasari, an Information Systems graduate from Trunojoyo University with a deep passion for bridging the gap between web technology and data science.
+            </p>
+            <p class="about-text" data-i18n="about.p2">
+                As a Full-Stack Developer and Data Scientist, I enjoy building robust, user-centric web applications while also leveraging data science and machine learning to uncover patterns and build intelligent features. Whether it's crafting clean system architectures or extracting meaningful insights from complex datasets, I love turning ideas into impactful digital solutions.
+            </p>
+            <p class="about-text" data-i18n="about.p3">
+                I am constantly eager to learn, adapt to new technologies, and collaborate in dynamic environments to build scalable products that truly make a difference.
+            </p>
+        </div>
+
+        <div class="about-stats">
+            <div class="stat-card">
+                <span class="stat-number">0.8+</span>
+                <span class="stat-label" data-i18n="about.exp">Years Experience</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5+</span>
+                <span class="stat-label" data-i18n="about.projects">Projects Built</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label" data-i18n="about.learner">Fast Learner</span>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .about-me {
+        max-width: 900px;
+        margin: 80px auto;
+        padding: 5px 10px;
+    }
+
+    .about-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--text-color);
+        margin-bottom: 30px;
+        letter-spacing: -0.025em;
+        transition: color 0.3s ease;
+    }
+
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .about-text {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: var(--subtitle-color);
+        text-align: justify;
+        transition: color 0.3s ease;
+    }
+
+    .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .stat-card {
+        background-color: var(--accent-bg);
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--accent-color);
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-white);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+        .about-stats {
+            grid-template-columns: 1fr;
+        }
+        .about-title {
+            font-size: 2rem;
+        }
+        .about-text {
+            font-size: 1rem;
+            text-align: left;
+        }
+    }
+</style>

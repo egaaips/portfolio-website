@@ -1,0 +1,288 @@
+---
+import LangToggle from '../components/LangToggle.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+---
+
+<div id="container">
+    <header>
+        <a href="#" class="logo">
+            <span class="logo-title">Ega Indah Permatasari</span>
+            <span class="logo-subtitle">Full-Stack Developer</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-wrapper" id="nav-wrapper">
+            <div class="nav-actions">
+                <LangToggle />
+                <ThemeToggle />
+            </div>
+
+            <nav id="links">
+                <a href="#" data-i18n="nav.home">Home</a>
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#skills" data-i18n="nav.skills">Skills</a>
+                <a href="#projects" data-i18n="nav.projects">Projects</a>
+            </nav>
+
+            <a href="#contact" class="btn-contact">
+                <span data-i18n="nav.contact">Contact Me</span>
+                <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </header>
+</div>
+
+<script>
+    import { ui, defaultLang } from '../i18n/ui';
+    
+    function applyLanguage(lang: string) {
+        const selectedLang = (lang === 'id' ? 'id' : 'en');
+        const dictionary = ui[selectedLang];
+
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach((el) => {
+            const key = el.getAttribute('data-i18n') as keyof typeof dictionary;
+            if (key && dictionary[key]) {
+                el.textContent = dictionary[key];
+            }
+        });
+    }
+
+    const savedLang = localStorage.getItem('preferred_lang') || defaultLang;
+    applyLanguage(savedLang);
+
+    window.addEventListener('language-changed', (e: Event) => {
+        const customEvent = e as CustomEvent;
+        if (customEvent.detail && customEvent.detail.lang) {
+            applyLanguage(customEvent.detail.lang);
+        }
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navWrapper = document.getElementById('nav-wrapper');
+
+    menuToggle?.addEventListener('click', () => {
+        navWrapper?.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#links a, .btn-contact').forEach(link => {
+        link.addEventListener('click', () => {
+            navWrapper?.classList.remove('active');
+            menuToggle?.classList.remove('active');
+        });
+    });
+</script>
+
+<style>
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+        padding: 0 20px;
+        position: relative;
+    }
+
+    .logo {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        line-height: 1.2;
+        z-index: 101;
+    }
+
+    .logo-title {
+        font-weight: 800; 
+        font-size: 1.15rem;
+        letter-spacing: -0.025em;
+        color: var(--accent-text);
+        transition: color 0.3s ease;
+    }
+
+    .logo-subtitle {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        color: var(--accent-color); 
+        transition: color 0.3s ease;
+    }
+
+    .logo:hover .logo-title {
+        color: var(--hover-text);
+    }
+
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 101;
+    }
+
+    .menu-toggle span {
+        width: 100%;
+        height: 3px;
+        background-color: var(--accent-color);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    #links {
+        display: flex;
+        align-items: center;
+        background-color: var(--accent-bg);
+        padding: 5px 25px;
+        border-radius: 50px;
+        gap: 20px;
+        font-size: 1.2rem;
+        transition: background-color 0.3s ease;
+    }
+
+    #links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 0;
+        min-width: 70px;
+        color: var(--text-white);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    #links a:hover {
+        color: var(--hover-text);
+    }
+
+    .btn-contact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 160px;
+        background-color: var(--accent-bg);
+        color: var(--text-white);
+        text-decoration: none;
+        padding: 6px 8px 6px 20px;
+        border-radius: 50px !important; 
+        font-size: 1.2rem;
+        overflow: hidden; 
+        transition: all 0.3s ease;
+    }
+
+    .icon-circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background-color: var(--accent-color);
+        color: var(--accent-text);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-contact:hover {
+        color: var(--accent-text);
+        background-color: var(--accent-color);
+    }
+    
+    .btn-contact:hover .icon-circle {
+        background-color: var(--bg-color); 
+        color: var(--accent-text);            
+    }
+
+    @media (max-width: 960px) {
+        .menu-toggle {
+            display: flex;
+        }
+
+        .nav-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg-color);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-wrapper.active {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .nav-actions {
+            order: 3;
+            margin-top: 10px;
+        }
+
+        #links {
+            flex-direction: column;
+            background-color: transparent;
+            padding: 0;
+            gap: 15px;
+        }
+
+        #links a {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .btn-contact {
+            order: 2;
+            font-size: 1.3rem;
+            padding: 10px 14px 10px 24px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+    }
+</style>

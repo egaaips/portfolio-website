@@ -1,0 +1,35 @@
+:root {
+  --bg-color: #FFF5F5;
+  --text-color: #4A4A4A;
+  --accent-bg: #E2B4BD;
+  --secondary-bg: #F7D6D0;
+  --text-white: #ffffff;
+  --accent-color: #4A4A4A;
+  --accent-text: #E2B4BD;
+  
+  --hover-text: #4A4A4A;
+  --hover-white: #ffffff;
+}
+
+html.dark {
+  --bg-color: #0f172a;       
+  --text-color: #f1f5f9;     
+  --accent-bg: #334155;      
+  --secondary-bg: #38bdf8;   
+  --accent-color: #38bdf8;   
+  --accent-text: #FFF5F5;    
+
+  --hover-text: #38bdf8; 
+  --hover-white: #ffffff;
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
