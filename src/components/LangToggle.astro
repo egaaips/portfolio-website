@@ -21,7 +21,6 @@
     transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
-  /* Kapsul Highlight (Latar Bergerak) */
   .lang-pill {
     position: absolute;
     top: 3px;
@@ -35,12 +34,10 @@
     pointer-events: none;
   }
 
-  /* Posisi pill saat Bahasa ID aktif */
   .lang-switch.is-id .lang-pill {
     transform: translateX(38px);
   }
 
-  /* Tombol Teks EN dan ID */
   .lang-option {
     position: relative;
     z-index: 2;
@@ -71,14 +68,12 @@
     if (!langToggle) return;
 
     const updateLangUI = (lang: string) => {
-      // Toggle class is-id pada container utama
       if (lang === "id") {
         langToggle.classList.add("is-id");
       } else {
         langToggle.classList.remove("is-id");
       }
 
-      // Update class active pada button EN / ID
       options.forEach((opt) => {
         if (opt.dataset.lang === lang) {
           opt.classList.add("active");
@@ -92,18 +87,14 @@
       localStorage.setItem("preferred_lang", lang);
       document.documentElement.setAttribute("lang", lang);
       
-      // Update tampilan visual toggle secara langsung
       updateLangUI(lang);
       
-      // Kirim sinyal ke Navbar/komponen lain
       window.dispatchEvent(new CustomEvent("language-changed", { detail: { lang } }));
     };
 
-    // Set bahasa awal saat halaman dimuat
     const currentLang = localStorage.getItem("preferred_lang") || "en";
     setLanguage(currentLang);
 
-    // Event listener klik pada tiap tombol (EN / ID)
     options.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -112,7 +103,6 @@
       });
     });
 
-    // Event listener klik pada area kapsul luar
     langToggle.addEventListener("click", () => {
       const activeLang = localStorage.getItem("preferred_lang") || "en";
       const nextLang = activeLang === "en" ? "id" : "en";
@@ -120,7 +110,6 @@
     });
   }
 
-  // Jalankan script saat halaman siap
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initLangToggle);
   } else {

@@ -33,3 +33,7 @@ body {
   color: var(--text-color);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+#about, #skills, #projects, #contact {
+    scroll-margin-top: 90px;
+}

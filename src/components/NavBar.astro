@@ -5,7 +5,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 
 <div id="container">
     <header>
-        <a href="#" class="logo">
+        <a href="/" class="logo">
             <span class="logo-title">Ega Indah Permatasari</span>
             <span class="logo-subtitle">Full-Stack Developer</span>
         </a>
@@ -23,13 +23,13 @@ import ThemeToggle from '../components/ThemeToggle.astro';
             </div>
 
             <nav id="links">
-                <a href="#" data-i18n="nav.home">Home</a>
-                <a href="#about" data-i18n="nav.about">About</a>
-                <a href="#skills" data-i18n="nav.skills">Skills</a>
-                <a href="#projects" data-i18n="nav.projects">Projects</a>
+                <a href="/" data-i18n="nav.home">Home</a>
+                <a href="/#about" class="smooth-scroll" data-i18n="nav.about">About</a>
+                <a href="/#skills" class="smooth-scroll" data-i18n="nav.skills">Skills</a>
+                <a href="/#projects" class="smooth-scroll" data-i18n="nav.projects">Projects</a>
             </nav>
 
-            <a href="#contact" class="btn-contact">
+            <a href="/#contact" class="btn-contact smooth-scroll">
                 <span data-i18n="nav.contact">Contact Me</span>
                 <div class="icon-circle">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -82,14 +82,52 @@ import ThemeToggle from '../components/ThemeToggle.astro';
             menuToggle?.classList.remove('active');
         });
     });
+
+    // NAVIGASI SMOOTH SCROLL DENGAN SESSION STORAGE
+    document.querySelectorAll('a.smooth-scroll').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            const targetLink = e.currentTarget as HTMLAnchorElement;
+            const href = targetLink.getAttribute('href') || '';
+            
+            if (href.includes('#')) {
+                const targetId = '#' + href.split('#')[1];
+                const targetElement = document.querySelector(targetId);
+
+                // Jika elemennya ADA di halaman saat ini (Home), gulir langsung
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } 
+                else {
+                    // Jika sedang di halaman lain (misal /projects), 
+                    // simpan target id ke sessionStorage sebelum pindah halaman
+                    e.preventDefault();
+                    sessionStorage.setItem('scrollTo', targetId);
+                    const cleanPath = href.split('#')[0] || '/';
+                    window.location.href = cleanPath;
+                }
+            }
+        });
+    });
 </script>
 
 <style>
+    #container {
+        position: sticky;
+        top: 0;
+        padding: 20px 0;
+        background-color: var(--bg-color);
+        width: 100%;
+        z-index: 100;
+    }
+
     header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 30px;
         padding: 0 20px;
         position: relative;
     }
@@ -99,7 +137,6 @@ import ThemeToggle from '../components/ThemeToggle.astro';
         flex-direction: column;
         text-decoration: none;
         line-height: 1.2;
-        z-index: 101;
     }
 
     .logo-title {

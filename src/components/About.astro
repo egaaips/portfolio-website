@@ -34,8 +34,7 @@
 <style>
     .about-me {
         max-width: 900px;
-        margin: 80px auto;
-        padding: 5px 10px;
+        margin: 50px auto;
     }
 
     .about-title {
@@ -43,7 +42,7 @@
         font-size: 2.5rem;
         font-weight: 800;
         color: var(--text-color);
-        margin-bottom: 30px;
+        margin-bottom: 20px;
         letter-spacing: -0.025em;
         transition: color 0.3s ease;
     }
@@ -51,13 +50,13 @@
     .about-content {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 10px;
         margin-bottom: 40px;
     }
 
     .about-text {
         font-size: 1.15rem;
-        line-height: 1.5;
+        line-height: 1.2;
         color: var(--subtitle-color);
         text-align: justify;
         transition: color 0.3s ease;
@@ -72,6 +71,7 @@
     .stat-card {
         background-color: var(--accent-bg);
         padding: 20px;
+        margin-bottom: 100px;
         border-radius: 16px;
         text-align: center;
         display: flex;
@@ -102,6 +102,9 @@
     }
 
     @media (max-width: 768px) {
+        .about-me {
+            padding: 20px;
+        }
         .about-stats {
             grid-template-columns: 1fr;
         }
@@ -111,6 +114,10 @@
         .about-text {
             font-size: 1rem;
             text-align: left;
+        }
+
+        .stat-card {
+            margin-bottom: auto;
         }
     }
 </style>
