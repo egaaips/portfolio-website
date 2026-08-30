@@ -46,6 +46,38 @@ export const ui = {
     'contact.form.email': 'Your Email',
     'contact.form.message': 'Your Message',
     'contact.form.send': 'Send Message',
+
+    // projects
+    "projects.title": "Featured Projects",
+    "projects.subtitle": "Explore some of the web applications and systems I have built and contributed to.",
+    "projects.view": "View Project",
+    "projects.loadMore": "LOAD MORE",
+
+    "projects.page.title": "Projects",
+    "projects.page.subtitle": "A collection of web applications, systems, and digital products I have built.",
+    "badge.featured": "Featured",
+    "badge.inDevelopment": "In Development",
+    "btn.liveSoon": "Live Coming Soon",
+
+    // Project Hexa
+    "project.hexa.title": "HRIS Attendance & Request Management System",
+    "project.hexa.desc": "Web-based system for managing employee attendance, leave requests, work schedules, and holidays with flexible validation and HRIS integration.",
+
+    // Project SecondChance
+    "project.sc.title": "SecondChance",
+    "project.sc.desc": "Developed a website integrated with AWS to reduce clothing waste by raising public awareness through articles and facilitating direct clothing donations.",
+    
+    // Project Meat
+    "project.meat.title": "Meat Image Classifier",
+    "project.meat.desc": "Built a deep learning model using an ensemble of ResNet, Inception, and MobileNet architectures to classify meat types (beef, pork, goat).",
+
+    // Project Credit Risk
+    "project.cr.title": "Credit Risk Prediction Model",
+    "project.cr.desc": "Developed a machine learning model to predict credit risk in a business case study by performing data cleaning on 460,000+ records, conducting exploratory data analysis (EDA), and evaluating multiple predictive models to enhance business decision-making.",
+
+    // Company Profile
+    "project.cp.title": "Company Profile",
+    "project.cp.desc": "Built a modern, responsive company profile website designed to elevate brand identity, showcase corporate services and portfolio effectively, and deliver an engaging, high-performance user experience across all devices.",
   },
   id: {
     'nav.home': 'Beranda',
@@ -92,5 +124,37 @@ export const ui = {
     'contact.form.email': 'Email Anda',
     'contact.form.message': 'Pesan Anda',
     'contact.form.send': 'Kirim Pesan',
+
+    // projecs
+    "projects.title": "Proyek Pilihan",
+    "projects.subtitle": "Jelajahi beberapa aplikasi web dan sistem yang telah saya bangun dan kembangkan.",
+    "projects.view": "Lihat Proyek",
+    "projects.loadMore": "LIHAT LAINNYA",
+
+    "projects.page.title": "Proyek",
+    "projects.page.subtitle": "Kumpulan aplikasi web, sistem, dan produk digital yang telah saya bangun.",
+    "badge.featured": "Unggulan",
+    "badge.inDevelopment": "Dalam Pengembangan",
+    "btn.liveSoon": "Segera Hadir",
+
+    // Proyek Hexa
+    "project.hexa.title": "Sistem Manajemen Absensi & Pengajuan HRIS",
+    "project.hexa.desc": "Sistem berbasis web untuk mengelola kehadiran karyawan, pengajuan cuti, jadwal kerja, dan hari libur, dengan validasi fleksibel serta integrasi HRIS.",
+
+    // Proyek SecondChance
+    "project.sc.title": "SecondChance",
+    "project.sc.desc": "Mengembangkan situs web yang terintegrasi dengan AWS untuk mengurangi limbah pakaian dengan meningkatkan kesadaran masyarakat melalui artikel dan memfasilitasi donasi pakaian secara langsung.",
+
+    // Proyek Meat
+    "project.meat.title": "Pengklasifikasi Citra Daging",
+    "project.meat.desc": "Membangun model deep learning menggunakan ansambel arsitektur ResNet, Inception, dan MobileNet untuk mengklasifikasikan jenis daging (sapi, babi, kambing).",
+
+    // Proyek Credit Risk
+    "project.cr.title": "Model Prediksi Risiko Kredit",
+    "project.cr.desc": "Mengembangkan model machine learning untuk memprediksi risiko kredit dalam studi kasus bisnis dengan melakukan pembersihan data pada lebih dari 460.000 data, analisis data eksploratif (EDA), serta mengevaluasi berbagai model prediktif untuk meningkatkan pengambilan keputusan bisnis.",
+
+    // Company Profile
+    "project.cp.title": "Company Profile",
+    "project.cp.desc": "Membangun situs web company profile yang modern dan responsif untuk memperkuat identitas merek, menampilkan layanan serta portofolio perusahaan secara efektif, dan memberikan pengalaman pengguna yang optimal serta berkinerja tinggi di berbagai perangkat.",
   },
 } as const;

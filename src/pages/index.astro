@@ -6,8 +6,6 @@ import Skills from '../components/Skills.astro';
 import Projects from '../components/Project.astro';
 import Contact from '../components/Contact.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
@@ -19,3 +17,22 @@ import Contact from '../components/Contact.astro';
 		<Contact />
 	</main>
 </Layout>
+
+<script>
+	window.addEventListener('DOMContentLoaded', () => {
+        const targetId = sessionStorage.getItem('scrollTo');
+        if (targetId) {
+            sessionStorage.removeItem('scrollTo');
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                setTimeout(() => {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            }
+        }
+    });
+</script>

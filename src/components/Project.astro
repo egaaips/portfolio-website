@@ -1,29 +1,19 @@
 ---
 import waveSvg from '../assets/wave.svg';
 
-const projectsList = [
-    {
-        id: 1,
-        titleKey: "project.1.title",
-        descKey: "project.1.desc",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", 
-        link: "#"
-    },
-    {
-        id: 2,
-        titleKey: "project.2.title",
-        descKey: "project.2.desc",
-        image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
-        link: "#"
-    },
-    {
-        id: 3,
-        titleKey: "project.3.title",
-        descKey: "project.3.desc",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-        link: "#"
-    }
-];
+const projectsFiles = import.meta.glob<{ frontmatter: any, default: any }>('../content/projects/*.md', { eager: true });
+
+let projectsList = Object.values(projectsFiles).map((file) => ({
+    titleKey: file.frontmatter.titleKey,
+    descKey: file.frontmatter.descKey,
+    category: file.frontmatter.category,
+    image: file.frontmatter.image,
+    link: file.frontmatter.liveUrl !== "#" ? file.frontmatter.liveUrl : file.frontmatter.githubUrl || "#"
+}));
+
+projectsList = projectsList
+    .filter((project) => project.category === "Featured")
+    .slice(0, 3);
 ---
 
 <div id="container">
@@ -38,11 +28,9 @@ const projectsList = [
         <div class="projects-grid">
             {projectsList.map((project) => (
                 <a href={project.link} class="project-card">
-                    <!-- Foto Background -->
                     <div class="project-bg" style={`background-image: url('${project.image}');`}></div>
                     <div class="project-overlay"></div>
 
-                    <!-- Konten Teks di Atas Foto -->
                     <div class="project-content">
                         <h3 class="project-card-title" data-i18n={project.titleKey}>Project Title</h3>
                         <p class="project-card-desc" data-i18n={project.descKey}>Project description goes here.</p>
@@ -57,10 +45,10 @@ const projectsList = [
         </div>
 
         <div class="load-more-container">
-            <button class="load-more-btn">
+            <a href="/projects" class="load-more-btn">
                 <span class="text" data-i18n="projects.loadMore">LOAD MORE</span>
                 <div class="wave" style={`background-image: url('${waveSvg.src}');`}></div>
-            </button>
+            </a>
         </div>
     </section>
 </div>
@@ -198,6 +186,10 @@ const projectsList = [
         align-items: center;
         width: 100%;
         margin-top: 40px;
+    }
+
+    .load-more-container a {
+        text-decoration: none;
     }
 
     .load-more-btn {
